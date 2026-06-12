@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PORTUGAL UNLOCKED — Every City. Every Story. Every Journey.</title>
+  <meta name="description" content="The most complete, visually immersive exploration platform ever created for Portugal — every city, every story, every journey. Destinations, gastronomy, history, hidden gems and intelligent trip planning." />
+  <meta property="og:title" content="PORTUGAL UNLOCKED — Discover Portugal Beyond the Postcards" />
+  <meta property="og:description" content="Explore every Portuguese city through culture, food, history, landscapes and hidden places — curated into one living travel archive." />
+  <meta name="theme-color" content="#06080d" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;1,9..144,300&family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-lang="en">
+
+  <!-- Atmosphere overlays -->
+  <div class="grain" aria-hidden="true"></div>
+  <div class="daylight" id="daylight" aria-hidden="true"></div>
+
+  <!-- ============ NAV ============ -->
+  <header class="nav" id="nav">
+    <a class="nav__logo" href="#top">
+      <span class="nav__mark" aria-hidden="true">
+        <svg viewBox="0 0 34 34" fill="none">
+          <circle cx="17" cy="17" r="15.5" stroke="url(#lg)" stroke-width="1.3"/>
+          <path d="M17 7 L21 15 L29 17 L21 19 L17 27 L13 19 L5 17 L13 15 Z" fill="url(#lg)" opacity=".9"/>
+          <defs><linearGradient id="lg" x1="0" y1="0" x2="34" y2="34">
+            <stop stop-color="#7fd8c4"/><stop offset="1" stop-color="#e0a84a"/>
+          </linearGradient></defs>
+        </svg>
+      </span>
+      <span class="nav__word">PORTUGAL<em>UNLOCKED</em></span>
+    </a>
+    <nav class="nav__links">
+      <a href="#map" data-i18n="nav.map">Atlas</a>
+      <a href="#cities" data-i18n="nav.cities">Cities</a>
+      <a href="#featured" data-i18n="nav.featured">Featured</a>
+      <a href="#food" data-i18n="nav.food">Gastronomy</a>
+      <a href="#journey" data-i18n="nav.journey">Journeys</a>
+      <a href="#time" data-i18n="nav.time">Through Time</a>
+    </nav>
+    <div class="nav__actions">
+      <button class="iconbtn" id="soundToggle" title="Atlantic soundscape" aria-label="Toggle ocean soundscape">◌</button>
+      <button class="iconbtn" id="langToggle" title="Português / English">PT</button>
+      <button class="iconbtn iconbtn--fav" id="favToggle" title="My collection" aria-label="Open saved places">♥<span class="favcount" id="favCount">0</span></button>
+    </div>
+  </header>
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="top">
+    <div class="hero__scenes" id="heroScenes" aria-hidden="true">
+      <div class="scene scene--satellite is-active"><div class="scene__art"></div><span class="scene__label">Satellite · 700 km</span></div>
+      <div class="scene scene--ocean"><div class="scene__art"></div><span class="scene__label">Atlantic Coast</span></div>
+      <div class="scene scene--mountains"><div class="scene__art"></div><span class="scene__label">Serra da Estrela</span></div>
+      <div class="scene scene--vineyards"><div class="scene__art"></div><span class="scene__label">Douro Valley</span></div>
+      <div class="scene scene--village"><div class="scene__art"></div><span class="scene__label">Castelo Rodrigo</span></div>
+      <div class="scene scene--city"><div class="scene__art"></div><span class="scene__label">Lisbon at Dusk</span></div>
+      <div class="scene scene--food"><div class="scene__art"></div><span class="scene__label">The Portuguese Table</span></div>
+    </div>
+
+    <div class="hero__inner">
+      <p class="hero__eyebrow" data-i18n="hero.eyebrow">A living travel archive · est. on the edge of the map</p>
+      <h1 class="hero__title" data-i18n="hero.title">Discover Portugal<br/><span>Beyond the Postcards</span></h1>
+      <p class="hero__sub" data-i18n="hero.sub">Explore every Portuguese city through culture, food, history, landscapes and hidden places — curated into one living travel archive.</p>
+
+      <form class="hero__search glass" id="heroSearch" role="search" autocomplete="off">
+        <span class="hero__search-icon" aria-hidden="true">⌖</span>
+        <input type="text" id="searchInput" placeholder="Where do you want to go?" aria-label="Search destinations and foods" />
+        <button type="submit" data-i18n="hero.go">Explore</button>
+        <div class="search__results glass" id="searchResults" hidden></div>
+      </form>
+      <div class="hero__hints" id="searchHints">
+        <span data-i18n="hero.try">Try:</span>
+        <button type="button" data-q="Porto">Porto</button>
+        <button type="button" data-q="Lisbon">Lisbon</button>
+        <button type="button" data-q="Figueira de Castelo Rodrigo">Figueira de Castelo Rodrigo</button>
+        <button type="button" data-q="Algarve">Algarve</button>
+        <button type="button" data-q="Serra da Estrela">Serra da Estrela</button>
+        <button type="button" data-q="hidden">Hidden villages</button>
+      </div>
+
+      <div class="hero__ctas">
+        <a class="btn btn--solar" href="#map" data-i18n="hero.cta1">Start Exploring</a>
+        <a class="btn btn--ghost" href="#journey" data-i18n="hero.cta2">Build My Journey</a>
+        <a class="btn btn--ghost" href="#modes" data-i18n="hero.cta3">Hidden Places</a>
+        <a class="btn btn--ghost" href="#food" data-i18n="hero.cta4">Eat Like a Local</a>
+      </div>
+    </div>
+
+    <div class="hero__stats glass" id="heroStats"></div>
+    <div class="hero__scroll" aria-hidden="true"><span></span></div>
+  </section>
+
+  <!-- ============ INTERACTIVE MAP ============ -->
+  <section class="section section--map" id="map">
+    <header class="section__head">
+      <p class="kicker" data-i18n="map.kicker">The Interactive Atlas</p>
+      <h2 data-i18n="map.title">One country. Every layer.</h2>
+      <p class="lede" data-i18n="map.lede">Zoom from satellite to street. Select a region, land on a city, open its full file — population, climate, food, hidden gems and routes.</p>
+    </header>
+
+    <div class="map__wrap">
+      <div class="map__stage glass" id="mapStage">
+        <div class="map__zoomlabel" id="zoomLabel">PORTUGAL · NATIONAL VIEW</div>
+        <svg id="ptMap" viewBox="0 0 430 760" role="img" aria-label="Interactive map of Portugal"></svg>
+        <div class="map__islands">
+          <button class="island glass" data-region="acores"><svg viewBox="0 0 90 44" aria-hidden="true"><g fill="currentColor"><ellipse cx="14" cy="30" rx="7" ry="4"/><ellipse cx="34" cy="22" rx="5" ry="3"/><ellipse cx="50" cy="26" rx="4" ry="2.5"/><ellipse cx="66" cy="16" rx="6" ry="3.5"/><ellipse cx="80" cy="10" rx="3" ry="2"/></g></svg><span>Açores</span></button>
+          <button class="island glass" data-region="madeira"><svg viewBox="0 0 90 44" aria-hidden="true"><g fill="currentColor"><ellipse cx="36" cy="26" rx="14" ry="6"/><ellipse cx="64" cy="12" rx="5" ry="3"/></g></svg><span>Madeira</span></button>
+        </div>
+        <button class="map__reset glass" id="mapReset" hidden data-i18n="map.reset">↩ National view</button>
+      </div>
+
+      <aside class="map__panel glass" id="mapPanel">
+        <div class="map__panel-empty" id="mapPanelEmpty">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <p data-i18n="map.empty">Hover the territory. Click a light to open a city file.</p>
+          <div class="map__legend" id="mapLegend"></div>
+        </div>
+        <div class="map__panel-city" id="mapPanelCity" hidden></div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ============ CITY DATABASE ============ -->
+  <section class="section" id="cities">
+    <header class="section__head">
+      <p class="kicker" data-i18n="cities.kicker">The City Database</p>
+      <h2 data-i18n="cities.title">Every city. On file.</h2>
+      <p class="lede" data-i18n="cities.lede">From granite capitals to villages of two hundred souls — filter the whole country by region or by what moves you.</p>
+    </header>
+
+    <div class="filters" id="regionFilters" role="tablist"></div>
+    <div class="filters filters--tags" id="tagFilters"></div>
+
+    <div class="citygrid" id="cityGrid"></div>
+    <p class="citygrid__count" id="cityCount"></p>
+  </section>
+
+  <!-- ============ FEATURED: FIGUEIRA DE CASTELO RODRIGO ============ -->
+  <section class="feature" id="featured">
+    <div class="feature__hero">
+      <div class="feature__art" aria-hidden="true">
+        <div class="fcr-sky"></div>
+        <svg class="fcr-village" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+          <defs>
+            <linearGradient id="hillg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3d3326"/><stop offset="1" stop-color="#181410"/></linearGradient>
+            <linearGradient id="stoneg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a7657"/><stop offset="1" stop-color="#4a3e2c"/></linearGradient>
+          </defs>
+          <path d="M0,420 L0,300 Q200,210 400,240 Q600,265 800,215 Q1000,170 1200,235 L1200,420 Z" fill="url(#hillg)"/>
+          <g fill="url(#stoneg)" stroke="#1d1812" stroke-width="2">
+            <rect x="520" y="148" width="34" height="80" /><rect x="560" y="120" width="26" height="108"/>
+            <path d="M553,148 l9,-20 9,20 Z" fill="#5d4f38"/><path d="M558,120 l15,-26 15,26 Z" fill="#5d4f38"/>
+            <rect x="470" y="178" width="44" height="52"/><rect x="600" y="160" width="50" height="62"/>
+            <rect x="660" y="178" width="38" height="48"/><rect x="430" y="196" width="36" height="38"/>
+            <rect x="708" y="190" width="44" height="40"/>
+          </g>
+          <g fill="#e8c468" opacity=".85">
+            <rect x="532" y="170" width="5" height="7"/><rect x="568" y="140" width="5" height="7"/>
+            <rect x="612" y="180" width="5" height="7"/><rect x="676" y="194" width="5" height="7"/>
+            <rect x="482" y="194" width="5" height="7"/><rect x="720" y="202" width="5" height="7"/>
+          </g>
+          <g class="fcr-almonds" fill="none" stroke="#caa67a" stroke-width="2" opacity=".55">
+            <circle cx="180" cy="330" r="14"/><circle cx="230" cy="352" r="11"/><circle cx="120" cy="356" r="10"/>
+            <circle cx="960" cy="330" r="13"/><circle cx="1020" cy="352" r="10"/><circle cx="1090" cy="334" r="12"/>
+          </g>
+        </svg>
+        <div class="fcr-blossom" id="blossom"></div>
+      </div>
+      <div class="feature__title">
+        <p class="kicker kicker--light" data-i18n="fcr.kicker">Featured Destination · Beira Interior</p>
+        <h2>Figueira de<br/>Castelo Rodrigo</h2>
+        <p class="feature__tag" data-i18n="fcr.tag">Portugal's Frontier Treasure</p>
+        <div class="feature__meta">
+          <span>◈ Riba-Côa plateau · 820 m</span><span>❀ Almond blossom Feb–Mar</span><span>☾ Certified dark skies</span>
+        </div>
+        <button class="btn btn--solar" id="fcrOpen" data-i18n="fcr.open">Open the full city file</button>
+      </div>
+    </div>
+
+    <div class="feature__body">
+      <article class="fcols">
+        <div class="fcol glass">
+          <h3 data-i18n="fcr.why">Why Visit</h3>
+          <p>A historic frontier town shaped by Portugal and Spain. For seven centuries Castelo Rodrigo watched the border from its hilltop — besieged, burned, rebuilt — while below, Figueira grew into the market town of a plateau covered in almond and olive. Today it is one of the twelve Historic Villages of Portugal: golden stone, panoramic silence, and almost no one else on the walls.</p>
+        </div>
+        <div class="fcol glass">
+          <h3 data-i18n="fcr.see">Must See</h3>
+          <ul class="ticklist">
+            <li>Historic centre & medieval streets</li>
+            <li>Castle ruins & the burned palace of Cristóvão de Moura</li>
+            <li>Panoramic viewpoints over the planalto</li>
+            <li>Historic manor houses & the medieval cistern</li>
+            <li>Cultural heritage routes of the Historic Villages</li>
+            <li>Faia Brava reserve & the Douro International cliffs</li>
+          </ul>
+        </div>
+        <div class="fcol glass">
+          <h3 data-i18n="fcr.hidden">Hidden Experiences</h3>
+          <ul class="ticklist ticklist--gem">
+            <li>Sunrise routes through the almond groves</li>
+            <li>Local markets & blossom-season fairs</li>
+            <li>Historic storytelling with village elders</li>
+            <li>Architecture exploration, door by carved door</li>
+            <li>Photography points above the sea of blossom</li>
+            <li>Traditional village life — bread ovens, harvests</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- EAT — interactive food guide -->
+      <div class="fcr-eat">
+        <h3 data-i18n="fcr.eat">Eat — the frontier table</h3>
+        <div class="fcr-eat__chips" id="fcrEatChips">
+          <button class="chip is-active" data-pane="oil">Local olive oil</button>
+          <button class="chip" data-pane="cheese">Regional cheeses</button>
+          <button class="chip" data-pane="roast">Traditional roasts</button>
+          <button class="chip" data-pane="wine">Wines</button>
+          <button class="chip" data-pane="almond">Almond products</button>
+          <button class="chip" data-pane="season">Seasonal cuisine</button>
+        </div>
+        <div class="fcr-eat__pane glass" id="fcrEatPane"></div>
+      </div>
+
+      <!-- THEN vs NOW -->
+      <div class="thennow">
+        <h3 data-i18n="fcr.then">Design + Heritage Layer — Then vs Now</h3>
+        <p class="thennow__hint" data-i18n="fcr.drag">Drag the line across seven centuries.</p>
+        <div class="thennow__stage" id="thenNow">
+          <div class="thennow__layer thennow__layer--then">
+            <div class="tn-art tn-art--then">
+              <svg viewBox="0 0 800 300" preserveAspectRatio="xMidYMax slice">
+                <path d="M0,300 L0,200 Q200,150 400,170 Q600,185 800,150 L800,300 Z" fill="#2b2418"/>
+                <g fill="#6b5a3e" stroke="#15110b" stroke-width="2">
+                  <rect x="350" y="90" width="30" height="80"/><rect x="386" y="70" width="24" height="100"/>
+                  <rect x="416" y="100" width="40" height="70"/><rect x="300" y="120" width="42" height="56"/>
+                  <path d="M348,90 l17,-26 17,26 Z"/><path d="M384,70 l14,-22 14,22 Z"/>
+                </g>
+                <g stroke="#6b5a3e" stroke-width="3" fill="none">
+                  <path d="M250,176 L250,140 L270,140 L270,176"/><path d="M520,168 L520,132 L545,132 L545,168"/>
+                </g>
+                <g fill="#d8b25c" opacity=".6"><circle cx="120" cy="60" r="16"/></g>
+                <text x="40" y="50" class="tn-label">1209 · frontier citadel</text>
+              </svg>
+            </div>
+          </div>
+          <div class="thennow__layer thennow__layer--now" id="tnNow">
+            <div class="tn-art tn-art--now">
+              <svg viewBox="0 0 800 300" preserveAspectRatio="xMidYMax slice">
+                <path d="M0,300 L0,200 Q200,150 400,170 Q600,185 800,150 L800,300 Z" fill="#1d2b1f"/>
+                <g fill="#c8b489" stroke="#2a2317" stroke-width="2">
+                  <rect x="350" y="100" width="30" height="70"/><rect x="386" y="84" width="24" height="86"/>
+                  <rect x="416" y="106" width="40" height="64"/><rect x="300" y="124" width="42" height="52"/>
+                  <path d="M348,100 l17,-22 17,22 Z" fill="#9c4f3a"/><path d="M384,84 l14,-20 14,20 Z" fill="#9c4f3a"/>
+                </g>
+                <g fill="none" stroke="#e8a4b8" stroke-width="2" opacity=".8">
+                  <circle cx="150" cy="210" r="12"/><circle cx="190" cy="226" r="9"/><circle cx="620" cy="216" r="11"/><circle cx="665" cy="230" r="8"/>
+                </g>
+                <g fill="#ffe9a8"><rect x="358" y="120" width="5" height="6"/><rect x="392" y="104" width="5" height="6"/><rect x="426" y="124" width="5" height="6"/></g>
+                <text x="40" y="50" class="tn-label tn-label--now">Today · living heritage village</text>
+              </svg>
+            </div>
+          </div>
+          <div class="thennow__divider" id="tnDivider"><span>⇆</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FOOD DATABASE ============ -->
+  <section class="section section--food" id="food">
+    <header class="section__head">
+      <p class="kicker" data-i18n="food.kicker">The Gastronomy Archive</p>
+      <h2 data-i18n="food.title">Portugal's largest searchable table</h2>
+      <p class="lede" data-i18n="food.lede">Every dish with its origin, history, where to try it and what to pour beside it. Filter by region, ingredient, budget or season — or let your taste lead.</p>
+    </header>
+
+    <div class="tastematch glass" id="tasteMatch">
+      <p data-i18n="food.taste">Tell me what you like →</p>
+      <div class="tastematch__chips">
+        <button class="chip" data-taste="seafood">🌊 From the sea</button>
+        <button class="chip" data-taste="meat">🔥 Fire & meat</button>
+        <button class="chip" data-taste="desserts">🥚 Convent sweets</button>
+        <button class="chip" data-taste="cheese">🧀 Cheese</button>
+        <button class="chip" data-taste="wine">🍷 Wine & spirits</button>
+        <button class="chip" data-taste="street">🥖 Street food</button>
+        <button class="chip" data-taste="regional">🏔 Deep tradition</button>
+      </div>
+    </div>
+
+    <div class="foodfilters" id="foodFilters">
+      <select id="ffRegion" aria-label="Filter by region"><option value="all">All regions</option></select>
+      <select id="ffPrice" aria-label="Filter by budget">
+        <option value="all">Any budget</option><option value="1">€ humble</option><option value="2">€€ honest</option><option value="3">€€€ splurge</option>
+      </select>
+      <select id="ffSeason" aria-label="Filter by season">
+        <option value="all">All seasons</option><option value="summer">Summer</option><option value="winter">Winter</option><option value="spring">Spring</option>
+      </select>
+      <label class="checkpill"><input type="checkbox" id="ffMichelin"/> ✦ Fine-dining presence</label>
+      <label class="checkpill"><input type="checkbox" id="ffLocal" checked/> ❋ Local favourites</label>
+      <input type="text" id="ffIngredient" placeholder="Ingredient… (cod, almond, garlic)" aria-label="Filter by ingredient"/>
+    </div>
+
+    <div class="foodgrid" id="foodGrid"></div>
+    <p class="citygrid__count" id="foodCount"></p>
+  </section>
+
+  <!-- ============ EXPERIENCE ENGINE ============ -->
+  <section class="section section--engine" id="journey">
+    <header class="section__head">
+      <p class="kicker" data-i18n="eng.kicker">The Experience Engine</p>
+      <h2 data-i18n="eng.title">Build my journey</h2>
+      <p class="lede" data-i18n="eng.lede">Choose how you travel and for how long. The archive assembles a personalised route, day by day.</p>
+    </header>
+
+    <div class="engine glass">
+      <div class="engine__styles" id="engineStyles"></div>
+      <div class="engine__days">
+        <span data-i18n="eng.days">Duration</span>
+        <div class="engine__daybtns" id="engineDays">
+          <button data-days="3">3 Days</button>
+          <button class="is-active" data-days="7">7 Days</button>
+          <button data-days="14">14 Days</button>
+          <button data-days="30">30 Days</button>
+        </div>
+      </div>
+      <button class="btn btn--solar engine__go" id="engineGo" data-i18n="eng.go">Generate my route</button>
+    </div>
+
+    <div class="itinerary" id="itinerary" hidden></div>
+  </section>
+
+  <!-- ============ DISCOVERY MODES ============ -->
+  <section class="section" id="modes">
+    <header class="section__head">
+      <p class="kicker" data-i18n="modes.kicker">Discovery Modes</p>
+      <h2 data-i18n="modes.title">Seven ways into the country</h2>
+    </header>
+    <div class="modes" id="modesGrid"></div>
+  </section>
+
+  <!-- ============ PORTUGAL THROUGH TIME ============ -->
+  <section class="section section--time" id="time">
+    <header class="section__head">
+      <p class="kicker" data-i18n="time.kicker">Special Section</p>
+      <h2 data-i18n="time.title">Portugal Through Time</h2>
+      <p class="lede" data-i18n="time.lede">Twenty-two centuries on one line. Select an era; the archive opens it.</p>
+    </header>
+    <div class="timeline">
+      <div class="timeline__rail" id="timelineRail"></div>
+      <article class="timeline__card glass" id="timelineCard"></article>
+    </div>
+  </section>
+
+  <!-- ============ FINAL CTA ============ -->
+  <section class="finale">
+    <div class="finale__stars" aria-hidden="true"></div>
+    <h2 data-i18n="finale.title">Your Next Portuguese Story<br/>Starts Here</h2>
+    <a href="#map" class="btn btn--solar btn--xl" data-i18n="finale.cta">Explore Portugal</a>
+  </section>
+
+  <footer class="footer">
+    <div class="footer__brand">PORTUGAL<em>UNLOCKED</em></div>
+    <p data-i18n="footer.line">Complete searchable database · Cultural archive · Gastronomy explorer · Travel intelligence platform</p>
+    <p class="footer__fine">Every City. Every Story. Every Journey. — A living atlas, generated entirely in code: no stock photo was harmed.</p>
+  </footer>
+
+  <!-- ============ CITY MODAL ============ -->
+  <div class="modal" id="cityModal" hidden>
+    <div class="modal__backdrop" data-close></div>
+    <article class="modal__sheet glass" id="cityModalSheet" role="dialog" aria-modal="true"></article>
+  </div>
+
+  <!-- ============ FOOD MODAL ============ -->
+  <div class="modal" id="foodModal" hidden>
+    <div class="modal__backdrop" data-close></div>
+    <article class="modal__sheet glass" id="foodModalSheet" role="dialog" aria-modal="true"></article>
+  </div>
+
+  <!-- ============ FAVOURITES DRAWER ============ -->
+  <aside class="drawer glass" id="favDrawer" hidden>
+    <header><h3 data-i18n="fav.title">My Collection</h3><button class="iconbtn" data-closefav>✕</button></header>
+    <p class="drawer__hint" data-i18n="fav.hint">Your saved places and flavours — your journal of a future trip.</p>
+    <div id="favList"></div>
+  </aside>
+
+  <!-- ============ AI CONCIERGE ============ -->
+  <button class="concierge__fab glass" id="conciergeFab" aria-label="Open travel concierge">
+    <span class="concierge__pulse"></span>✦
+  </button>
+  <div class="concierge glass" id="concierge" hidden>
+    <header>
+      <div><strong data-i18n="ai.title">Atlas Concierge</strong><span data-i18n="ai.sub">trained on every page of this archive</span></div>
+      <button class="iconbtn" id="conciergeClose">✕</button>
+    </header>
+    <div class="concierge__log" id="conciergeLog"></div>
+    <form class="concierge__input" id="conciergeForm">
+      <input type="text" id="conciergeText" placeholder="Ask me anything about Portugal…" autocomplete="off"/>
+      <button type="submit">→</button>
+    </form>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
